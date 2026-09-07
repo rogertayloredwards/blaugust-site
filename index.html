@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Blaugust — Festival of Blogging</title>
+
+  <meta name="description"
+        content="Blaugust is an annual community event celebrating blogging, writing and the independent web.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at top left, #384c78 0%, transparent 40%),
+        linear-gradient(135deg, #182238 0%, #293654 55%, #172034 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      text-align: center;
+    }
+
+    .card {
+      padding: 70px 50px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.5rem, 10vw, 6rem);
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+
+    .tagline {
+      margin: 15px 0 35px;
+      font-size: 1.35rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f2b35d;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #e6eaf1;
+    }
+
+    .divider {
+      width: 70px;
+      height: 3px;
+      margin: 38px auto;
+      border: 0;
+      background: #f2b35d;
+    }
+
+    .coming-soon {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #cbd2df;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #9fa9bb;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px;
+      }
+
+      .card {
+        padding: 50px 25px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .intro {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <section class="card">
+
+      <h1>Blaugust</h1>
+
+      <div class="tagline">
+        Festival of Blogging
+      </div>
+
+      <p class="intro">
+        Blaugust is an annual community event celebrating blogging,
+        writing and the independent web.
+      </p>
+
+      <hr class="divider">
+
+      <p class="coming-soon">
+        A permanent home for the Blaugust community is currently
+        being developed.
+        <br><br>
+        More will be appearing here soon.
+      </p>
+
+    </section>
+
+    <footer>
+      blaugust.com
+    </footer>
+
+  </main>
+
+</body>
+</html>
