@@ -1,0 +1,80 @@
+window.BLAUGUST_CONTENT = {
+  "site": {
+    "name": "Blaugust",
+    "tagline": "Festival of Blogging",
+    "sidebarNote": "A year-round home for bloggers and the independent web.",
+    "discordUrl": "",
+    "forumUrl": "",
+    "latestUrl": ""
+  },
+  "pages": {
+    "home": {
+      "label": "Home",
+      "title": "Welcome to Blaugust",
+      "subtitle": "A community for bloggers",
+      "body": "Placeholder for the introduction and Blaugust philosophy.\n\nThis development build is for evaluating page structure, navigation and readability.",
+      "summary": "The Blaugust community."
+    },
+    "about": {
+      "label": "About Blaugust",
+      "title": "About Blaugust",
+      "subtitle": "History and philosophy",
+      "body": "The Blaugust Festival of Blogging is an annual, community-driven online event held every August to encourage people to write, publish, and connect across the independent web. \n\nFounded in 2014 by blogger Belghast (Tales of the Aggronaut), Blaugust began as a simple challenge to publish one blog post every day for the 31 days of August.\n\nWhile it started within the video game and MMORPG blogging circle, it quickly expanded to welcome writers covering books, tech, crafts, personal essays, podcasts, and YouTube videos. Following Belghast's passing, a dedicated group of veteran bloggers and mentors took over organizing the event in his memory, keeping it running as a non-commercial, grassroots festival.",
+      "summary": "Discover the event and its philosophy."
+    },
+    "start": {
+      "label": "Getting Started",
+      "title": "Getting Started",
+      "subtitle": "Start your blogging journey",
+      "body": "Placeholder for participation instructions and guidance for new bloggers.",
+      "summary": "Find out how to participate and get started."
+    },
+    "resources": {
+      "label": "Resources",
+      "title": "Blogging Resources",
+      "subtitle": "Guides and useful information",
+      "body": "Placeholder for articles, recommended tools, tutorials and other resources.",
+      "summary": "Explore useful guides, tools and blogging advice."
+    },
+    "latest": {
+      "label": "Latest Blog Posts",
+      "title": "Latest Blog Posts",
+      "subtitle": "From the Blaugust community",
+      "body": "Placeholder for the community blog feed.",
+      "summary": "Read recent posts from participating blogs."
+    },
+    "forums": {
+      "label": "Forums",
+      "title": "Community Forums",
+      "subtitle": "Curated topic discussions",
+      "body": "Placeholder for the future discussion forum and its categories.",
+      "summary": "Find curated discussions and shared knowledge."
+    },
+    "discord": {
+      "label": "Discord",
+      "title": "Join the Discord Community",
+      "subtitle": "Informal chat and social activities",
+      "body": "Placeholder for the community Discord invitation and guidance.",
+      "summary": "Chat with other bloggers and join social activities."
+    },
+    "faq": {
+      "label": "Frequently Asked Questions",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Answers to common questions",
+      "body": "Placeholder for frequently asked questions.",
+      "summary": "Find answers to common questions."
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Contact",
+      "subtitle": "Get in touch",
+      "body": "Placeholder for committee contact information.",
+      "summary": "Contact the Blaugust team."
+    }
+  },
+  "homeSections": {
+    "exploreTitle": "Explore Blaugust",
+    "latestTitle": "Latest community blog posts",
+    "latestPlaceholder": "The existing recent blog posts widget will be connected in a subsequent build."
+  }
+};
