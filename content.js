@@ -5,7 +5,7 @@ window.BLAUGUST_CONTENT = {
     "sidebarNote": "A year-round home for bloggers and the independent web.",
     "discordUrl": "",
     "forumUrl": "",
-    "latestUrl": ""
+    "latestUrl": "https://rogertayloredwards.github.io/blaugust-rss/posts.json"
   },
   "pages": {
     "home": {
@@ -40,7 +40,7 @@ window.BLAUGUST_CONTENT = {
       "label": "Latest Blog Posts",
       "title": "Latest Blog Posts",
       "subtitle": "From the Blaugust community",
-      "body": "Placeholder for the community blog feed.",
+      "body": "The articles listed on this page are automatically aggregated from the publicly available RSS feeds of participating blogs. Blaugust does not exercise editorial control over this content, and inclusion does not imply endorsement of the views expressed.\n\nAll content remains the property of its respective rights holders. Links may lead to third-party websites, over which Blaugust has no control.\n\nBloggers wishing to add, amend or remove their RSS feed should contact a member of the Blaugust Committee.",
       "summary": "Read recent posts from participating blogs."
     },
     "forums": {
@@ -75,6 +75,6 @@ window.BLAUGUST_CONTENT = {
   "homeSections": {
     "exploreTitle": "Explore Blaugust",
     "latestTitle": "Latest community blog posts",
-    "latestPlaceholder": "The existing recent blog posts widget will be connected in a subsequent build."
+    "latestPlaceholder": "Read recent posts from the Blaugust community. Links and views belong to the respective publishers."
   }
 };
