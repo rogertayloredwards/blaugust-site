@@ -3,7 +3,7 @@ window.BLAUGUST_CONTENT = {
     "name": "Blaugust",
     "tagline": "Festival of Blogging",
     "sidebarNote": "A year-round home for bloggers and the independent web.",
-    "discordUrl": "",
+    "discordUrl": "https://discord.gg/vgqCSuWAFs",
     "forumUrl": "",
     "latestUrl": "https://rogertayloredwards.github.io/blaugust-rss/posts.json"
   },
@@ -54,7 +54,7 @@ window.BLAUGUST_CONTENT = {
       "label": "Discord",
       "title": "Join the Discord Community",
       "subtitle": "Informal chat and social activities",
-      "body": "Placeholder for the community Discord invitation and guidance.",
+      "body": "The Blaugust Discord server is a place for bloggers to meet, socialise, share experiences and support one another throughout the year.\n\nWhether you're an experienced blogger or just getting started, you're welcome to join the conversation. The server is our home for informal chat and social activities.",
       "summary": "Chat with other bloggers and join social activities."
     },
     "faq": {
