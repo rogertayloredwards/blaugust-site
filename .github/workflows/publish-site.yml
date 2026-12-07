@@ -1,0 +1,53 @@
+name: Publish Blaugust website and RSS feeds
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'content.js'
+      - 'articles.js'
+      - 'site.js'
+      - 'style.css'
+      - 'CNAME'
+      - 'robots.txt'
+      - 'favicon.ico'
+      - '404.html'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/publish-site.yml'
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: blaugust-site-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run RSS tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate site and feeds
+        run: python scripts/build_rss.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
