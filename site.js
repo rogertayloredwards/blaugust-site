@@ -4,7 +4,8 @@ const $=id=>document.getElementById(id);
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;};
 const link=(text,href,cls)=>{const a=el('a',text,cls);a.href=href;return a;};
 const safeUrl=raw=>{try{const u=new URL(raw);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}};
-const order=['home','about','start','resources','latest','forums','discord','faq','contact'];
+const order=['home','about','start','resources','news','latest','forums','discord','faq','contact'];
+const articles=(window.BLAUGUST_ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.slug.localeCompare(b.slug));
 const nav=$('nav');
 for(const id of order){const a=link(data.pages[id].label,'#'+id,'nav-link');a.dataset.page=id;nav.append(a);}
 for(const e of document.querySelectorAll('[data-brand]'))e.textContent=data.site.name;
@@ -58,5 +59,29 @@ function recentPosts(limit){
   }).catch(()=>{if(!wrap.isConnected)return;status.textContent='Recent posts are temporarily unavailable. Please try again later.';wrap.append(link('Open RSS preview',fallback,'button'));});
   return wrap;
 }
-function render(){let id=location.hash.slice(1);if(id==='main')return;if(!order.includes(id))id='home';const p=data.pages[id];document.title=p.title+' — '+data.site.name;for(const a of nav.children){if(a.dataset.page===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}const target=$('page');target.replaceChildren();const hero=el('section',undefined,'hero');hero.append(el('h1',p.title),el('p',p.subtitle,'eyebrow'),el('p',p.body,'body-copy'));target.append(hero);if(id==='home'){const s=section(data.homeSections.exploreTitle);const cards=el('div',undefined,'cards');for(const item of ['start','resources','forums','discord']){const f=el('article',undefined,'feature');const h=el('h3');h.append(link(data.pages[item].label,'#'+item));f.append(h,el('p',data.pages[item].summary),link('Explore '+data.pages[item].label,'#'+item,'button'));cards.append(f);}s.append(cards);target.append(s);const recent=section(data.homeSections.latestTitle);const box=el('div');box.append(el('p',data.homeSections.latestPlaceholder,'feed-intro'),recentPosts(10),link('View all latest posts and disclaimer','#latest','button'));recent.append(box);target.append(recent);}else{const s=el('section',undefined,'section page-body');if(id==='latest')s.append(recentPosts(100));else if(id==='discord' && discordInvite)s.append(link('Join the Blaugust Discord',discordInvite,'button'));else if(['forums','discord'].includes(id))s.append(integration(id));else s.append(link('Return to home','#home','button'));target.append(s);}closeMenu();}
+function rssLink(text,href){const a=link(text,href,'rss-link');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','rss-icon');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','2.6');path.setAttribute('stroke-linecap','round');const dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('cx','5');dot.setAttribute('cy','19');dot.setAttribute('r','2');dot.setAttribute('fill','currentColor');svg.append(path,dot);a.prepend(svg,document.createTextNode('RSS · '));return a;}
+function articleDate(article){const date=el('time',new Date(article.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),'feed-meta');date.dateTime=article.date;return date;}
+function articleList(limit){const wrap=el('div',undefined,'recent-posts');const list=el('ol',undefined,'feed-list');for(const article of articles.slice(0,limit)){const item=el('li',undefined,'feed-item');item.append(link(article.title,'#article/'+article.slug,'feed-title'),articleDate(article));if(article.summary)item.append(el('p',article.summary,'feed-intro'));list.append(item);}if(!articles.length)wrap.append(el('p','No official articles have been published yet.','feed-status'));else wrap.append(list);return wrap;}
+function render(){
+  let id=location.hash.slice(1);if(id==='main')return;
+  const isArticle=id.startsWith('article/');const article=isArticle?articles.find(a=>a.slug===id.slice(8)):null;
+  if(isArticle)id='news';if(!order.includes(id))id='home';
+  const p=data.pages[id];document.title=(article?article.title:p.title)+' — '+data.site.name;
+  for(const a of nav.children){if(a.dataset.page===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+  const target=$('page');target.replaceChildren();const hero=el('section',undefined,'hero');
+  if(isArticle){hero.append(el('h1',article?article.title:'Article not found'));if(article){hero.append(articleDate(article),el('p',article.body,'body-copy'));}hero.append(link('Back to news and articles','#news','button'));target.append(hero);closeMenu();return;}
+  hero.append(el('h1',p.title),el('p',p.subtitle,'eyebrow'),el('p',p.body,'body-copy'));target.append(hero);
+  if(id==='home'){
+    const s=section(data.homeSections.exploreTitle);const cards=el('div',undefined,'cards');
+    for(const item of ['start','resources','forums','discord']){const f=el('article',undefined,'feature');const h=el('h3');h.append(link(data.pages[item].label,'#'+item));f.append(h,el('p',data.pages[item].summary),link('Explore '+data.pages[item].label,'#'+item,'button'));cards.append(f);}s.append(cards);target.append(s);
+    const news=section(data.pages.news.title);news.append(rssLink('Subscribe to news and articles','feed.xml'),articleList(5),link('View all news and articles','#news','button'));target.append(news);
+    const recent=section(data.homeSections.latestTitle);const box=el('div');box.append(rssLink('Subscribe to community blog posts','blogs.xml'),el('p',data.homeSections.latestPlaceholder,'feed-intro'),recentPosts(10),link('View all latest posts and disclaimer','#latest','button'));recent.append(box);target.append(recent);
+  }else{
+    const s=el('section',undefined,'section page-body');
+    if(id==='latest')s.append(rssLink('Subscribe to community blog posts','blogs.xml'),recentPosts(100));
+    else if(id==='news')s.append(rssLink('Subscribe to news and articles','feed.xml'),articleList(Infinity));
+    else if(id==='discord' && discordInvite)s.append(link('Join the Blaugust Discord',discordInvite,'button'));
+    else if(['forums','discord'].includes(id))s.append(integration(id));else s.append(link('Return to home','#home','button'));target.append(s);
+  }closeMenu();
+}
 window.addEventListener('hashchange',()=>{render();if(location.hash!=='#main'){$('main').focus({preventScroll:true});window.scrollTo(0,0);}});render();

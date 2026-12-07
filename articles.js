@@ -1,0 +1,1 @@
+window.BLAUGUST_ARTICLES = [];

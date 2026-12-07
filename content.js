@@ -36,6 +36,13 @@ window.BLAUGUST_CONTENT = {
       "body": "Placeholder for articles, recommended tools, tutorials and other resources.",
       "summary": "Explore useful guides, tools and blogging advice."
     },
+    "news": {
+      "label": "News and Articles",
+      "title": "Blaugust News and Articles",
+      "subtitle": "From the Blaugust team",
+      "body": "Announcements, articles and resources published by Blaugust.",
+      "summary": "Read news and articles from Blaugust."
+    },
     "latest": {
       "label": "Latest Blog Posts",
       "title": "Latest Blog Posts",

@@ -2,3 +2,7 @@
 
 /* Recent blog posts — same palette and type scale as the existing layout. */
 .recent-posts{min-width:0;margin:0 0 20px}.feed-intro,.feed-status,.feed-meta{color:var(--muted)}.feed-status{font-size:13px;margin:0 0 8px}.feed-list{list-style:none;margin:0;padding:0}.feed-item{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.feed-title{font-weight:650;display:inline-block;line-height:1.5}.feed-meta{font-size:13px;margin-top:4px;overflow-wrap:anywhere}.feed-meta a{color:var(--muted)}.feed-item:last-child{border-bottom:0}
+
+.rss-link{display:inline-block;margin:0 0 1rem;font-weight:600;color:#9a4300;text-decoration:underline;text-underline-offset:3px}.rss-links a{font-weight:600}.recent-posts > .feed-list > .feed-item > time{display:block}
+
+.rss-icon{width:1em;height:1em;vertical-align:-.12em;margin-right:.35em}
