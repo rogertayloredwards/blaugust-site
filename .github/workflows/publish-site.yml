@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'contact-test.html'
       - 'content.js'
       - 'articles.js'
       - 'site.js'
