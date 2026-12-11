@@ -18,7 +18,7 @@ ATOM = 'http://www.w3.org/2005/Atom'
 ET.register_namespace('atom', ATOM)
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 BAD_XML = re.compile(r'[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]')
-PUBLIC_FILES = ('index.html','content.js','articles.js','site.js','style.css','contact-test.html')
+PUBLIC_FILES = ('index.html','content.js','articles.js','site.js','style.css','contact-test.html','contact-thank-you.html')
 
 
 def read_assignment(path, name):
