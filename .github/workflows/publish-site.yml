@@ -6,6 +6,7 @@ on:
     paths:
       - 'index.html'
       - 'contact-test.html'
+      - 'contact-thank-you.html'
       - 'content.js'
       - 'articles.js'
       - 'site.js'
