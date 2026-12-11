@@ -7,7 +7,8 @@ const safeUrl=raw=>{try{const u=new URL(raw);return ['https:','http:'].includes(
 const order=['home','about','start','resources','news','latest','forums','discord','faq','contact'];
 const articles=(window.BLAUGUST_ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.slug.localeCompare(b.slug));
 const nav=$('nav');
-for(const id of order){const a=link(data.pages[id].label,'#'+id,'nav-link');a.dataset.page=id;nav.append(a);}
+const contactPage=document.body.hasAttribute('data-contact-page');
+for(const id of order){const a=link(data.pages[id].label,id==='contact'?'contact.html':(contactPage?'index.html':'')+'#'+id,'nav-link');a.dataset.page=id;nav.append(a);}
 for(const e of document.querySelectorAll('[data-brand]'))e.textContent=data.site.name;
 for(const e of document.querySelectorAll('[data-tagline]'))e.textContent=data.site.tagline;
 $('sidebar-note').textContent=data.site.sidebarNote;
@@ -64,6 +65,7 @@ function articleDate(article){const date=el('time',new Date(article.date+'T00:00
 function articleList(limit){const wrap=el('div',undefined,'recent-posts');const list=el('ol',undefined,'feed-list');for(const article of articles.slice(0,limit)){const item=el('li',undefined,'feed-item');item.append(link(article.title,'#article/'+article.slug,'feed-title'),articleDate(article));if(article.summary)item.append(el('p',article.summary,'feed-intro'));list.append(item);}if(!articles.length)wrap.append(el('p','No official articles have been published yet.','feed-status'));else wrap.append(list);return wrap;}
 function render(){
   let id=location.hash.slice(1);if(id==='main')return;
+  if(id==='contact'){location.replace('contact.html');return;}
   const isArticle=id.startsWith('article/');const article=isArticle?articles.find(a=>a.slug===id.slice(8)):null;
   if(isArticle)id='news';if(!order.includes(id))id='home';
   const p=data.pages[id];document.title=(article?article.title:p.title)+' — '+data.site.name;
@@ -84,4 +86,8 @@ function render(){
     else if(['forums','discord'].includes(id))s.append(integration(id));else s.append(link('Return to home','#home','button'));target.append(s);
   }closeMenu();
 }
-window.addEventListener('hashchange',()=>{render();if(location.hash!=='#main'){$('main').focus({preventScroll:true});window.scrollTo(0,0);}});render();
+if(contactPage){
+  for(const a of nav.children){if(a.dataset.page==='contact')a.setAttribute('aria-current','page');}
+}else{
+  window.addEventListener('hashchange',()=>{render();if(location.hash!=='#main'){$('main').focus({preventScroll:true});window.scrollTo(0,0);}});render();
+}

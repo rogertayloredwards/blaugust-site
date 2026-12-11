@@ -73,9 +73,9 @@ window.BLAUGUST_CONTENT = {
     },
     "contact": {
       "label": "Contact",
-      "title": "Contact",
+      "title": "Contact Blaugust",
       "subtitle": "Get in touch",
-      "body": "Placeholder for committee contact information.",
+      "body": "If you have a question about Blaugust, wish to make a suggestion or need assistance, please use the contact form.",
       "summary": "Contact the Blaugust team."
     }
   },

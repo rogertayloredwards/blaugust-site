@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Contact the Blaugust community"><meta name="robots" content="noindex,nofollow"><title>Contact Blaugust — Blaugust</title><link rel="stylesheet" href="style.css"><script defer src="content.js"></script><link rel="alternate" type="application/rss+xml" title="Blaugust – News and Articles" href="feed.xml"><link rel="alternate" type="application/rss+xml" title="Blaugust – Community Blog Posts" href="blogs.xml"><script defer src="articles.js"></script><script defer src="site.js"></script>
+<style>
+    .contact-form{max-width:680px;display:grid;gap:18px}
+    .contact-form label{display:block;font-weight:650;margin-bottom:5px}
+    .contact-form input,.contact-form textarea{width:100%;border:1px solid #9eacb8;border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;padding:10px 12px}
+    .contact-form textarea{resize:vertical;min-height:150px}
+    .contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:3px solid #bd7900;outline-offset:2px}
+    .contact-form .button{background:var(--paper);cursor:pointer;justify-self:start;font:650 14px/1.5 system-ui,sans-serif;padding:10px 18px}
+    .contact-form .button:hover{background:#edf2f7}
+    .contact-privacy{font-size:14px;color:var(--muted);max-width:68ch;margin:0}
+  </style>
+</head>
+<body data-contact-page>
+<a class="skip" href="#main">Skip to content</a><div class="layout"><aside id="sidebar" class="sidebar"><div class="sidebar-inner"><a class="brand" href="index.html#home" data-brand></a><p class="tagline" data-tagline></p><nav aria-label="Main navigation"><h2 class="nav-title">Menu</h2><div id="nav"></div></nav><section class="sidebar-note"><h2 class="nav-title">Community</h2><p id="sidebar-note"></p><a id="sidebar-discord" class="button" href="index.html#discord">Discord</a></section><small>Development build 0.6</small></div></aside><div class="main-wrap"><header class="top"><button id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><a href="index.html#home" class="top-brand" data-brand></a><a class="top-link" href="index.html#latest">Latest posts</a></header><main id="main" tabindex="-1">
+      <section class="hero">
+        <h1>Contact Blaugust</h1>
+        <p class="eyebrow">Get in touch</p>
+        <p class="body-copy">If you have a question about Blaugust, wish to make a suggestion or need assistance, please use the form below.</p>
+        <p class="body-copy">If you cannot use the form, you can also contact the community via <a href="index.html#discord">Discord</a>.</p>
+      </section>
+      <section class="section" aria-label="Contact form">
+        <form class="contact-form" action="https://static-forms.com/f/TQlzJPjp" method="POST">
+          <p class="contact-privacy">All fields are required.</p>
+          <div><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+          <div><label for="contact-email">Your email address</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" type="text" maxlength="160" required></div>
+          <div><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="7" maxlength="5000" required></textarea></div>
+          <p class="contact-privacy">Your name, email address and message will be processed by <a href="https://static-forms.com/">Static Forms</a> and emailed to the Blaugust team to handle your enquiry. Stored form submissions are configured for deletion after 90 days; delivered emails may be retained separately. Please do not include sensitive personal information.</p>
+          <button class="button" type="submit">Send message</button>
+        </form>
+      </section>
+    
+</main><footer><span data-brand></span> · <a href="index.html#about">About</a> · <a href="contact.html">Contact</a><p class="rss-links"><a href="feed.xml">News and articles RSS</a> · <a href="blogs.xml">Community blog posts RSS</a></p><p>Development preview · Layout inspired by <a href="https://html5up.net/editorial">Editorial by HTML5 UP</a>.</p></footer></div></div>
+</body>
+</html>
